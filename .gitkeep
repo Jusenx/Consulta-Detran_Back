@@ -1,0 +1,5 @@
+mkdir -p src/main/resources/imports/{pending,done,error,uploads}
+touch src/main/resources/imports/pending/.gitkeep
+touch src/main/resources/imports/done/.gitkeep
+touch src/main/resources/imports/error/.gitkeep
+touch src/main/resources/imports/uploads/.gitkeep

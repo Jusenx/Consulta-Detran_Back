@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: .
+    container_name: consulta-placa-back
+    ports:
+      - "${PORT}:8080"
+    restart: unless-stopped
+    environment:
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL}
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
+      - VEICULO_IMPORT_CONCLUIDO_DIR=/app/imports/concluido
+      - VEICULO_IMPORT_PROCESSAR_DIR=/app/imports/processar
+      - VEICULO_IMPORT_ERRO_DIR=/app/imports/erro
+    volumes:
+      - ./imports:/app/imports
+    networks:
+      - consulta-placa-network
+
+networks:
+  consulta-placa-network:
+    driver: bridge
