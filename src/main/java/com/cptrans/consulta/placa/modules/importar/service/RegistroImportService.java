@@ -3,10 +3,12 @@ package com.cptrans.consulta.placa.modules.importar.service;
 import com.cptrans.consulta.placa.modules.importar.enums.StatusImportacao;
 import com.cptrans.consulta.placa.modules.importar.models.RegistroImportacao;
 import com.cptrans.consulta.placa.modules.importar.repository.RegistroImportacaoRepository;
+import com.cptrans.consulta.placa.shared.dto.PageResponseDTO;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -28,11 +30,19 @@ public class RegistroImportService {
         return repository.save(registro);
     }
 
-    public List<RegistroImportacao> buscarPendentes() {
+    public PageResponseDTO buscarRegistros(
+            StatusImportacao status,
+            Pageable pageable) {
 
-        return repository.findByStatus(
-                StatusImportacao.PENDENTE
-        );
+        Page<RegistroImportacao> page;
+
+        if (status != null) {
+            page = repository.findByStatus(status, pageable);
+        } else {
+            page = repository.findAll(pageable);
+        }
+
+        return new PageResponseDTO(page);
     }
 
     public Optional<RegistroImportacao> buscarProximoPendente() {
